@@ -8,95 +8,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== TOKENS ===== */
-:root, [data-theme="light"] {
-  --color-bg: #f5f5f0;
-  --color-surface: #ffffff;
-  --color-surface-2: #fafaf8;
-  --color-surface-offset: #eeede8;
-  --color-divider: #e4e2dc;
-  --color-border: #d6d3cb;
-  --color-text: #1a1a16;
-  --color-text-muted: #6b6a62;
-  --color-text-faint: #a8a79f;
-  --color-text-inverse: #fafaf8;
-  /* Primary — Slate azul profundo, profesional eléctrico */
-  --color-primary: #1c4f8c;
-  --color-primary-hover: #163d6e;
-  --color-primary-active: #0f2b50;
-  --color-primary-highlight: #dce8f5;
-  /* Accent — naranja energético solo para CTAs */
-  --color-accent: #e06c00;
-  --color-accent-hover: #c55a00;
-  --color-accent-light: #fff0e0;
-  /* Marcas */
-  --brand-siemens: #009999;
-  --brand-abb: #cc0000;
-  /* Estado */
-  --color-success: #2e7d32;
-  --color-success-light: #e8f5e9;
-  --color-error: #c62828;
-  --color-error-light: #ffebee;
-  /* Tipografía */
-  --font-body: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
-  --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.8125rem);
-  --text-sm:   clamp(0.8125rem,0.78rem + 0.25vw, 0.9375rem);
-  --text-base: clamp(0.9375rem,0.9rem  + 0.2vw,  1rem);
-  --text-md:   clamp(1rem,     0.95rem + 0.3vw,  1.125rem);
-  --text-lg:   clamp(1.125rem, 1rem    + 0.6vw,  1.375rem);
-  --text-xl:   clamp(1.375rem, 1.1rem  + 1vw,    1.875rem);
-  --text-2xl:  clamp(1.75rem,  1.3rem  + 1.5vw,  2.5rem);
-  /* Espacios */
+:root,[data-theme="light"]{
+  --color-bg:#f5f5f0;--color-surface:#ffffff;--color-surface-2:#fafaf8;
+  --color-surface-offset:#eeede8;--color-divider:#e4e2dc;--color-border:#d6d3cb;
+  --color-text:#1a1a16;--color-text-muted:#6b6a62;--color-text-faint:#a8a79f;
+  --color-text-inverse:#fafaf8;
+  --color-primary:#1c4f8c;--color-primary-hover:#163d6e;--color-primary-active:#0f2b50;
+  --color-primary-highlight:#dce8f5;
+  --color-accent:#e06c00;--color-accent-hover:#c55a00;--color-accent-light:#fff0e0;
+  --brand-siemens:#009999;--brand-abb:#cc0000;--brand-schneider:#3dcd58;
+  --color-success:#2e7d32;--color-success-light:#e8f5e9;
+  --color-error:#c62828;--color-error-light:#ffebee;
+  --font-body:'Plus Jakarta Sans','Helvetica Neue',sans-serif;
+  --text-xs:clamp(0.75rem,0.7rem + 0.25vw,0.8125rem);
+  --text-sm:clamp(0.8125rem,0.78rem + 0.25vw,0.9375rem);
+  --text-base:clamp(0.9375rem,0.9rem + 0.2vw,1rem);
+  --text-md:clamp(1rem,0.95rem + 0.3vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + 0.6vw,1.375rem);
+  --text-xl:clamp(1.375rem,1.1rem + 1vw,1.875rem);
+  --text-2xl:clamp(1.75rem,1.3rem + 1.5vw,2.5rem);
   --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;
   --s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;
-  /* Radio */
   --r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-xl:1rem;--r-full:9999px;
-  /* Sombras */
-  --sh-sm:0 1px 3px rgba(26,26,22,.06);
-  --sh-md:0 4px 16px rgba(26,26,22,.09);
+  --sh-sm:0 1px 3px rgba(26,26,22,.06);--sh-md:0 4px 16px rgba(26,26,22,.09);
   --sh-lg:0 12px 36px rgba(26,26,22,.13);
-  --transition:180ms cubic-bezier(.16,1,.3,1);
-  --content:1240px;
+  --transition:180ms cubic-bezier(.16,1,.3,1);--content:1240px;
 }
-[data-theme="dark"] {
-  --color-bg:#131310;
-  --color-surface:#1c1c19;
-  --color-surface-2:#222220;
-  --color-surface-offset:#272724;
-  --color-divider:#2e2e2b;
-  --color-border:#3a3a36;
-  --color-text:#e8e8e2;
-  --color-text-muted:#8a8a82;
-  --color-text-faint:#55554f;
+[data-theme="dark"]{
+  --color-bg:#131310;--color-surface:#1c1c19;--color-surface-2:#222220;
+  --color-surface-offset:#272724;--color-divider:#2e2e2b;--color-border:#3a3a36;
+  --color-text:#e8e8e2;--color-text-muted:#8a8a82;--color-text-faint:#55554f;
   --color-text-inverse:#131310;
-  --color-primary:#5b9bd6;
-  --color-primary-hover:#7ab5e8;
-  --color-primary-active:#a0cef5;
+  --color-primary:#5b9bd6;--color-primary-hover:#7ab5e8;--color-primary-active:#a0cef5;
   --color-primary-highlight:#1c3050;
-  --color-accent:#f08030;
-  --color-accent-hover:#f5a060;
-  --color-accent-light:#2d1e0a;
-  --color-success:#66bb6a;
-  --color-success-light:#1a2e1b;
-  --color-error:#ef5350;
-  --color-error-light:#2d1212;
-  --sh-sm:0 1px 3px rgba(0,0,0,.25);
-  --sh-md:0 4px 16px rgba(0,0,0,.35);
+  --color-accent:#f08030;--color-accent-hover:#f5a060;--color-accent-light:#2d1e0a;
+  --color-success:#66bb6a;--color-success-light:#1a2e1b;
+  --color-error:#ef5350;--color-error-light:#2d1212;
+  --sh-sm:0 1px 3px rgba(0,0,0,.25);--sh-md:0 4px 16px rgba(0,0,0,.35);
   --sh-lg:0 12px 36px rgba(0,0,0,.45);
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme]){
   --color-bg:#131310;--color-surface:#1c1c19;--color-surface-2:#222220;
   --color-surface-offset:#272724;--color-divider:#2e2e2b;--color-border:#3a3a36;
   --color-text:#e8e8e2;--color-text-muted:#8a8a82;--color-text-faint:#55554f;
-  --color-text-inverse:#131310;--color-primary:#5b9bd6;--color-primary-hover:#7ab5e8;
-  --color-primary-highlight:#1c3050;--color-accent:#f08030;--color-accent-light:#2d1e0a;
+  --color-text-inverse:#131310;--color-primary:#5b9bd6;--color-primary-highlight:#1c3050;
+  --color-accent:#f08030;--color-accent-light:#2d1e0a;
   --color-success:#66bb6a;--color-success-light:#1a2e1b;
   --color-error:#ef5350;--color-error-light:#2d1212;
 }}
-
-/* ===== BASE ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:7rem}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:7.5rem}
 body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);color:var(--color-text);background:var(--color-bg);line-height:1.6}
 img{display:block;max-width:100%;height:auto}
 button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
@@ -105,410 +66,172 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{text-wrap:balance;line-height:1.2;font-weight:700}
 p,li{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--r-sm)}
-a,button,[role="button"],input,select,textarea{
-  transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition),opacity var(--transition),transform var(--transition)
-}
+a,button,[role="button"],input,select,textarea{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition),opacity var(--transition),transform var(--transition)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-/* ===== LAYOUT ===== */
 .container{max-width:var(--content);margin-inline:auto;padding-inline:var(--s6)}
 @media(max-width:768px){.container{padding-inline:var(--s4)}}
 
-/* ===== HEADER ===== */
-.header{
-  position:sticky;top:0;z-index:100;
-  background:var(--color-surface);
-  border-bottom:1px solid var(--color-divider);
-  box-shadow:var(--sh-sm);
-}
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-block:var(--s3);gap:var(--s4);min-height:64px;
-}
-/* LOGO SVG */
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:var(--color-surface);border-bottom:1px solid var(--color-divider);box-shadow:var(--sh-sm)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-block:var(--s3);gap:var(--s4);min-height:64px}
 .logo{display:flex;align-items:center;gap:var(--s3);text-decoration:none;flex-shrink:0}
-.logo-mark{display:flex;align-items:center;justify-content:center}
 .logo-text{display:flex;flex-direction:column;line-height:1.1}
 .logo-name{font-size:var(--text-md);font-weight:800;color:var(--color-text);letter-spacing:-.02em}
 .logo-name span{color:var(--color-primary)}
-.logo-sub{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-
-/* NAV */
+.logo-sub{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .nav-links{display:flex;gap:var(--s1);list-style:none;align-items:center}
-.nav-links a{
-  font-size:var(--text-sm);color:var(--color-text-muted);font-weight:500;
-  padding:var(--s2) var(--s3);border-radius:var(--r-md);
-}
+.nav-links a{font-size:var(--text-sm);color:var(--color-text-muted);font-weight:500;padding:var(--s2) var(--s3);border-radius:var(--r-md)}
 .nav-links a:hover{color:var(--color-primary);background:var(--color-primary-highlight)}
-@media(max-width:700px){.nav-links{display:none}}
-
-/* HEADER ACTIONS */
+@media(max-width:760px){.nav-links{display:none}}
 .header-actions{display:flex;align-items:center;gap:var(--s2)}
-.btn-icon{
-  display:flex;align-items:center;justify-content:center;
-  width:40px;height:40px;border-radius:var(--r-md);
-  background:var(--color-surface-offset);color:var(--color-text-muted);
-  position:relative;
-}
+.btn-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--r-md);background:var(--color-surface-offset);color:var(--color-text-muted);position:relative}
 .btn-icon:hover{background:var(--color-primary-highlight);color:var(--color-primary)}
-.cart-badge{
-  position:absolute;top:-5px;right:-5px;
-  background:var(--color-accent);color:white;
-  font-size:10px;font-weight:700;
-  width:18px;height:18px;border-radius:var(--r-full);
-  display:none;align-items:center;justify-content:center;
-}
+.cart-badge{position:absolute;top:-5px;right:-5px;background:var(--color-accent);color:white;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:var(--r-full);display:none;align-items:center;justify-content:center}
 .cart-badge.visible{display:flex}
 
-/* ===== HERO ===== */
-.hero{
-  background:var(--color-primary);
-  padding-block:var(--s12) var(--s10);
-  position:relative;overflow:hidden;
-}
-.hero::after{
-  content:'';position:absolute;right:-80px;top:-60px;
-  width:420px;height:420px;border-radius:50%;
-  background:rgba(255,255,255,.06);
-  pointer-events:none;
-}
-.hero::before{
-  content:'';position:absolute;left:-60px;bottom:-80px;
-  width:300px;height:300px;border-radius:50%;
-  background:rgba(255,255,255,.04);
-  pointer-events:none;
-}
-.hero-inner{
-  display:grid;grid-template-columns:1fr auto;
-  align-items:center;gap:var(--s8);
-  position:relative;z-index:1;
-}
+/* HERO */
+.hero{background:var(--color-primary);padding-block:var(--s12) var(--s10);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-80px;top:-60px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none}
+.hero::before{content:'';position:absolute;left:-60px;bottom:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--s8);position:relative;z-index:1}
 @media(max-width:700px){.hero-inner{grid-template-columns:1fr}.hero-visual{display:none}}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:var(--s2);
-  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
-  color:rgba(255,255,255,.9);font-size:var(--text-xs);font-weight:600;
-  padding:var(--s1) var(--s3);border-radius:var(--r-full);
-  letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--s4);
-}
-.hero h1{
-  font-size:var(--text-2xl);color:white;font-weight:800;
-  letter-spacing:-.03em;margin-bottom:var(--s4);
-  max-width:18ch;
-}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:var(--s2);background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-size:var(--text-xs);font-weight:600;padding:var(--s1) var(--s3);border-radius:var(--r-full);letter-spacing:.05em;text-transform:uppercase;margin-bottom:var(--s4)}
+.hero h1{font-size:var(--text-2xl);color:white;font-weight:800;letter-spacing:-.03em;margin-bottom:var(--s4);max-width:18ch}
 .hero h1 em{color:rgba(255,255,255,.7);font-style:normal}
 .hero p{color:rgba(255,255,255,.75);font-size:var(--text-base);max-width:46ch;margin-bottom:var(--s6)}
 .hero-pills{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.hero-pill{
-  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
-  color:rgba(255,255,255,.9);padding:var(--s1) var(--s3);
-  border-radius:var(--r-full);font-size:var(--text-xs);font-weight:500;
-  display:flex;align-items:center;gap:var(--s1);
-}
-.hero-visual{
-  display:flex;flex-direction:column;gap:var(--s3);
-}
-.hero-stat{
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
-  backdrop-filter:blur(8px);border-radius:var(--r-lg);
-  padding:var(--s4) var(--s5);text-align:center;min-width:130px;
-}
+.hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:var(--s1) var(--s3);border-radius:var(--r-full);font-size:var(--text-xs);font-weight:500;display:flex;align-items:center;gap:var(--s1)}
+.hero-visual{display:flex;flex-direction:column;gap:var(--s3)}
+.hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);border-radius:var(--r-lg);padding:var(--s4) var(--s5);text-align:center;min-width:130px}
 .hero-stat-num{font-size:var(--text-xl);font-weight:800;color:white;line-height:1}
 .hero-stat-label{font-size:var(--text-xs);color:rgba(255,255,255,.7);margin-top:var(--s1)}
 
-/* ===== CATEGORY TABS ===== */
-.categories{
-  background:var(--color-surface);
-  border-bottom:1px solid var(--color-divider);
-  position:sticky;top:64px;z-index:90;
-}
+/* MARCAS BANNER */
+.brands-bar{background:var(--color-surface-2);border-bottom:1px solid var(--color-divider);padding-block:var(--s3)}
+.brands-inner{display:flex;align-items:center;gap:var(--s6);flex-wrap:wrap}
+.brands-label{font-size:var(--text-xs);font-weight:600;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.brand-pills{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.brand-pill{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s4);border-radius:var(--r-full);font-size:var(--text-xs);font-weight:700;border:1px solid;letter-spacing:.02em}
+.brand-pill.siemens{color:var(--brand-siemens);border-color:var(--brand-siemens);background:rgba(0,153,153,.08)}
+.brand-pill.abb{color:var(--brand-abb);border-color:var(--brand-abb);background:rgba(204,0,0,.08)}
+.brand-pill.schneider{color:#2ea648;border-color:var(--brand-schneider);background:rgba(61,205,88,.08)}
+
+/* CATEGORY TABS */
+.categories{background:var(--color-surface);border-bottom:1px solid var(--color-divider);position:sticky;top:64px;z-index:90}
 .cat-scroll{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 .cat-scroll::-webkit-scrollbar{display:none}
-.cat-tabs{display:flex;gap:0;padding-block:0;min-width:max-content}
-.cat-tab{
-  display:flex;align-items:center;gap:var(--s2);
-  padding:var(--s3) var(--s5);
-  font-size:var(--text-sm);font-weight:500;
-  color:var(--color-text-muted);
-  border-bottom:2px solid transparent;
-  white-space:nowrap;flex-shrink:0;
-}
+.cat-tabs{display:flex;gap:0;min-width:max-content}
+.cat-tab{display:flex;align-items:center;gap:var(--s2);padding:var(--s3) var(--s5);font-size:var(--text-sm);font-weight:500;color:var(--color-text-muted);border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0}
 .cat-tab svg{opacity:.6}
 .cat-tab:hover{color:var(--color-primary)}
 .cat-tab.active{color:var(--color-primary);border-bottom-color:var(--color-primary)}
 .cat-tab.active svg{opacity:1}
 
-/* ===== PRODUCTS ===== */
+/* PRODUCTS */
 .products-section{padding-block:var(--s8) var(--s12)}
 .product-category{margin-bottom:var(--s12)}
-.category-label{
-  display:flex;align-items:center;gap:var(--s3);
-  margin-bottom:var(--s6);padding-bottom:var(--s4);
-  border-bottom:1px solid var(--color-divider);
-}
-.cat-icon-wrap{
-  width:40px;height:40px;border-radius:var(--r-lg);
-  background:var(--color-primary-highlight);color:var(--color-primary);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
+.category-label{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s6);padding-bottom:var(--s4);border-bottom:1px solid var(--color-divider)}
+.cat-icon-wrap{width:40px;height:40px;border-radius:var(--r-lg);background:var(--color-primary-highlight);color:var(--color-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .cat-icon-wrap svg{width:20px;height:20px}
 .category-label h2{font-size:var(--text-lg);font-weight:700;flex:1}
-.count-badge{
-  font-size:var(--text-xs);color:var(--color-text-muted);
-  background:var(--color-surface-offset);
-  padding:2px var(--s3);border-radius:var(--r-full);font-weight:500;
-}
-
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));
-  gap:var(--s4);
-}
+.count-badge{font-size:var(--text-xs);color:var(--color-text-muted);background:var(--color-surface-offset);padding:2px var(--s3);border-radius:var(--r-full);font-weight:500}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:var(--s4)}
 @media(max-width:500px){.product-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}}
 
 /* CARD */
-.product-card{
-  background:var(--color-surface);
-  border:1px solid var(--color-divider);
-  border-radius:var(--r-xl);
-  overflow:hidden;
-  display:flex;flex-direction:column;
-  box-shadow:var(--sh-sm);
-  transition:box-shadow var(--transition),transform var(--transition),border-color var(--transition);
-}
+.product-card{background:var(--color-surface);border:1px solid var(--color-divider);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-sm);transition:box-shadow var(--transition),transform var(--transition),border-color var(--transition)}
 .product-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--color-border)}
-
-/* Imagen del producto */
-.product-img{
-  position:relative;
-  background:var(--color-surface-2);
-  aspect-ratio:4/3;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;
-}
-.product-img img{
-  width:100%;height:100%;object-fit:contain;
-  padding:var(--s4);
-}
-.product-img .img-icon{
-  width:56px;height:56px;color:var(--color-text-faint);
-  display:none;
-}
-.product-img .img-icon svg{width:100%;height:100%}
-/* Mostrar ícono cuando no hay imagen */
-.product-img:not(:has(img)) .img-icon,
-.product-img .img-icon.show{display:flex;align-items:center;justify-content:center}
-
-/* Badges de marca */
-.brand-badge{
-  position:absolute;top:var(--s3);left:var(--s3);
-  font-size:10px;font-weight:700;color:white;
-  padding:2px var(--s2);border-radius:var(--r-sm);
-  letter-spacing:.04em;text-transform:uppercase;
-}
+.product-img{position:relative;background:var(--color-surface-2);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:contain;padding:var(--s4)}
+.img-icon{width:52px;height:52px;color:var(--color-text-faint);display:none;align-items:center;justify-content:center}
+.img-icon svg{width:100%;height:100%}
+.img-icon.show{display:flex}
+.brand-badge{position:absolute;top:var(--s3);left:var(--s3);font-size:10px;font-weight:700;color:white;padding:2px var(--s2);border-radius:var(--r-sm);letter-spacing:.04em;text-transform:uppercase}
 .brand-badge.siemens{background:var(--brand-siemens)}
 .brand-badge.abb{background:var(--brand-abb)}
-
-/* Info de la card */
+.brand-badge.schneider{background:#2ea648}
+.price-src{position:absolute;bottom:var(--s2);right:var(--s2);font-size:9px;color:rgba(0,0,0,.4);background:rgba(255,255,255,.7);padding:1px 5px;border-radius:var(--r-sm)}
+[data-theme="dark"] .price-src{color:rgba(255,255,255,.5);background:rgba(0,0,0,.5)}
 .product-info{padding:var(--s4);flex:1;display:flex;flex-direction:column;gap:var(--s2)}
 .product-name{font-size:var(--text-sm);font-weight:600;line-height:1.35;color:var(--color-text)}
 .product-desc{font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5;flex:1}
 .product-specs{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:auto;padding-top:var(--s2)}
-.spec-tag{
-  font-size:10px;font-weight:600;
-  background:var(--color-primary-highlight);color:var(--color-primary);
-  padding:2px var(--s2);border-radius:var(--r-sm);
-  letter-spacing:.02em;
-}
-
-/* Footer de la card */
-.product-footer{
-  padding:var(--s3) var(--s4);
-  border-top:1px solid var(--color-divider);
-  display:flex;align-items:center;justify-content:space-between;gap:var(--s2);
-  background:var(--color-surface-2);
-}
+.spec-tag{font-size:10px;font-weight:600;background:var(--color-primary-highlight);color:var(--color-primary);padding:2px var(--s2);border-radius:var(--r-sm)}
+.product-footer{padding:var(--s3) var(--s4);border-top:1px solid var(--color-divider);display:flex;align-items:center;justify-content:space-between;gap:var(--s2);background:var(--color-surface-2)}
 .product-price{font-size:var(--text-md);font-weight:700;color:var(--color-text);line-height:1}
 .product-price span{font-size:var(--text-xs);font-weight:400;color:var(--color-text-faint)}
-.btn-add{
-  display:flex;align-items:center;gap:var(--s1);
-  background:var(--color-primary);color:white;
-  padding:var(--s2) var(--s3);border-radius:var(--r-md);
-  font-size:var(--text-xs);font-weight:600;
-  flex-shrink:0;white-space:nowrap;
-}
+.btn-add{display:flex;align-items:center;gap:var(--s1);background:var(--color-primary);color:white;padding:var(--s2) var(--s3);border-radius:var(--r-md);font-size:var(--text-xs);font-weight:600;flex-shrink:0;white-space:nowrap}
 .btn-add:hover{background:var(--color-primary-hover)}
-.btn-add.added{background:var(--color-success);color:white}
+.btn-add.added{background:var(--color-success)}
 .btn-add.added:hover{background:#1b5e20}
 
-/* ===== CART DRAWER ===== */
-.cart-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.45);
-  z-index:200;opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
-}
+/* CART DRAWER */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .cart-overlay.open{opacity:1;pointer-events:all}
-.cart-drawer{
-  position:fixed;top:0;right:0;bottom:0;
-  width:min(420px,100vw);
-  background:var(--color-surface);
-  z-index:201;
-  display:flex;flex-direction:column;
-  transform:translateX(100%);
-  transition:transform .28s cubic-bezier(.16,1,.3,1);
-  box-shadow:var(--sh-lg);
-}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--color-surface);z-index:201;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.16,1,.3,1);box-shadow:var(--sh-lg)}
 .cart-drawer.open{transform:translateX(0)}
-.cart-header{
-  padding:var(--s5) var(--s6);
-  border-bottom:1px solid var(--color-divider);
-  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
-}
+.cart-header{padding:var(--s5) var(--s6);border-bottom:1px solid var(--color-divider);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .cart-header h2{font-size:var(--text-md);font-weight:700}
 .cart-items{flex:1;overflow-y:auto;padding:var(--s4) var(--s6)}
-.cart-empty{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:var(--s16) var(--s8);text-align:center;gap:var(--s4);
-  height:100%;
-}
-.cart-empty svg{color:var(--color-text-faint);width:48px;height:48px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--s16) var(--s8);text-align:center;gap:var(--s4);height:100%}
+.cart-empty svg{color:var(--color-text-faint)}
 .cart-empty p{color:var(--color-text-muted);font-size:var(--text-sm)}
-.cart-item{
-  display:grid;grid-template-columns:44px 1fr auto;gap:var(--s3);
-  padding-block:var(--s4);border-bottom:1px solid var(--color-divider);
-  align-items:start;
-}
+.cart-item{display:grid;grid-template-columns:44px 1fr auto;gap:var(--s3);padding-block:var(--s4);border-bottom:1px solid var(--color-divider);align-items:start}
 .cart-item:last-child{border-bottom:none}
-.cart-item-icon{
-  width:44px;height:44px;border-radius:var(--r-md);
-  background:var(--color-primary-highlight);color:var(--color-primary);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
+.cart-item-icon{width:44px;height:44px;border-radius:var(--r-md);background:var(--color-primary-highlight);color:var(--color-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .cart-item-icon svg{width:20px;height:20px}
 .cart-item-name{font-size:var(--text-xs);font-weight:600;line-height:1.3;margin-bottom:var(--s1)}
 .cart-item-price{font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:var(--s2)}
 .cart-item-controls{display:flex;align-items:center;gap:var(--s2)}
-.qty-btn{
-  width:28px;height:28px;border-radius:var(--r-sm);
-  background:var(--color-surface-offset);font-size:1rem;font-weight:600;
-  display:flex;align-items:center;justify-content:center;
-}
+.qty-btn{width:28px;height:28px;border-radius:var(--r-sm);background:var(--color-surface-offset);font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center}
 .qty-btn:hover{background:var(--color-primary-highlight);color:var(--color-primary)}
 .qty-num{font-size:var(--text-sm);font-weight:700;min-width:20px;text-align:center}
-.btn-remove{
-  font-size:var(--text-xs);color:var(--color-error);
-  margin-top:var(--s2);display:inline-block;
-}
+.btn-remove{font-size:var(--text-xs);color:var(--color-error);margin-top:var(--s2);display:inline-block}
 .btn-remove:hover{text-decoration:underline}
 .cart-item-total{font-size:var(--text-sm);font-weight:700;white-space:nowrap}
-.cart-footer{
-  padding:var(--s5) var(--s6);
-  border-top:1px solid var(--color-divider);
-  display:none;flex-direction:column;gap:var(--s3);flex-shrink:0;
-  background:var(--color-surface-2);
-}
+.cart-footer{padding:var(--s5) var(--s6);border-top:1px solid var(--color-divider);display:none;flex-direction:column;gap:var(--s3);flex-shrink:0;background:var(--color-surface-2)}
 .cart-total-row{display:flex;justify-content:space-between;align-items:center}
 .cart-total-label{font-size:var(--text-sm);color:var(--color-text-muted);font-weight:500}
-.cart-total-price{font-size:var(--text-lg);font-weight:800;color:var(--color-text)}
-.btn-checkout{
-  background:var(--color-accent);color:white;
-  padding:var(--s3) var(--s6);border-radius:var(--r-lg);
-  font-size:var(--text-sm);font-weight:700;text-align:center;
-  width:100%;
-}
+.cart-total-price{font-size:var(--text-lg);font-weight:800}
+.btn-checkout{background:var(--color-accent);color:white;padding:var(--s3) var(--s6);border-radius:var(--r-lg);font-size:var(--text-sm);font-weight:700;text-align:center;width:100%}
 .btn-checkout:hover{background:var(--color-accent-hover)}
-.btn-clear{
-  font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;width:100%;
-}
+.btn-clear{font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;width:100%}
 .btn-clear:hover{color:var(--color-error)}
 
-/* ===== MODAL CHECKOUT ===== */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.5);
-  z-index:300;display:flex;align-items:center;justify-content:center;
-  padding:var(--s4);
-  opacity:0;pointer-events:none;transition:opacity .25s ease;
-}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:flex;align-items:center;justify-content:center;padding:var(--s4);opacity:0;pointer-events:none;transition:opacity .25s ease}
 .modal-overlay.open{opacity:1;pointer-events:all}
-.modal{
-  background:var(--color-surface);border-radius:var(--r-xl);
-  width:100%;max-width:560px;max-height:90dvh;
-  display:flex;flex-direction:column;
-  box-shadow:var(--sh-lg);
-  transform:translateY(16px) scale(.98);
-  transition:transform .28s cubic-bezier(.16,1,.3,1);
-}
+.modal{background:var(--color-surface);border-radius:var(--r-xl);width:100%;max-width:560px;max-height:90dvh;display:flex;flex-direction:column;box-shadow:var(--sh-lg);transform:translateY(16px) scale(.98);transition:transform .28s cubic-bezier(.16,1,.3,1)}
 .modal-overlay.open .modal{transform:translateY(0) scale(1)}
-.modal-header{
-  padding:var(--s5) var(--s6);
-  border-bottom:1px solid var(--color-divider);
-  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
-}
+.modal-header{padding:var(--s5) var(--s6);border-bottom:1px solid var(--color-divider);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
 .modal-title{font-size:var(--text-md);font-weight:700}
-.btn-close{
-  width:36px;height:36px;border-radius:var(--r-md);
-  display:flex;align-items:center;justify-content:center;
-  background:var(--color-surface-offset);color:var(--color-text-muted);
-}
+.btn-close{width:36px;height:36px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;background:var(--color-surface-offset);color:var(--color-text-muted)}
 .btn-close:hover{background:var(--color-error-light);color:var(--color-error)}
-.modal-steps{
-  display:flex;align-items:center;justify-content:center;
-  gap:var(--s2);padding:var(--s4) var(--s6);
-  border-bottom:1px solid var(--color-divider);flex-shrink:0;
-}
-.step-dot{
-  width:28px;height:28px;border-radius:var(--r-full);
-  display:flex;align-items:center;justify-content:center;
-  font-size:var(--text-xs);font-weight:700;
-  background:var(--color-surface-offset);color:var(--color-text-muted);
-}
+.modal-steps{display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s4) var(--s6);border-bottom:1px solid var(--color-divider);flex-shrink:0}
+.step-dot{width:28px;height:28px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:700;background:var(--color-surface-offset);color:var(--color-text-muted)}
 .step-dot.active{background:var(--color-primary);color:white}
 .step-dot.done{background:var(--color-success);color:white}
 .step-line{height:1px;width:32px;background:var(--color-divider)}
 .step-label{font-size:var(--text-xs);color:var(--color-text-muted)}
 .modal-body{flex:1;overflow-y:auto;padding:var(--s5) var(--s6)}
-.modal-footer{
-  padding:var(--s4) var(--s6);
-  border-top:1px solid var(--color-divider);
-  display:none;gap:var(--s3);flex-shrink:0;
-}
-
-/* Forms */
+.modal-footer{padding:var(--s4) var(--s6);border-top:1px solid var(--color-divider);display:none;gap:var(--s3);flex-shrink:0}
 .form-title{font-size:var(--text-md);font-weight:700;margin-bottom:var(--s5)}
 .form-grid{display:flex;flex-direction:column;gap:var(--s4)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 @media(max-width:480px){.form-row{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:var(--s1)}
 .field label{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted)}
-.field input,.field select{
-  padding:var(--s3) var(--s4);
-  border:1px solid var(--color-border);border-radius:var(--r-md);
-  background:var(--color-surface);font-size:var(--text-sm);
-  color:var(--color-text);
-}
-.field input:focus,.field select:focus{
-  outline:none;border-color:var(--color-primary);
-  box-shadow:0 0 0 3px var(--color-primary-highlight);
-}
+.field input,.field select{padding:var(--s3) var(--s4);border:1px solid var(--color-border);border-radius:var(--r-md);background:var(--color-surface);font-size:var(--text-sm)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-highlight)}
 .field.has-error input,.field.has-error select{border-color:var(--color-error)}
 .error-msg{font-size:var(--text-xs);color:var(--color-error);display:none}
 .field.has-error .error-msg{display:block}
-.form-notice{
-  display:flex;gap:var(--s3);align-items:flex-start;
-  background:var(--color-accent-light);border-radius:var(--r-md);
-  padding:var(--s3) var(--s4);margin-top:var(--s4);
-  font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5;
-}
-/* Resumen */
+.form-notice{display:flex;gap:var(--s3);align-items:flex-start;background:var(--color-accent-light);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin-top:var(--s4);font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.5}
 .order-summary-list{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s4)}
 .summary-item{display:flex;justify-content:space-between;gap:var(--s4);font-size:var(--text-sm)}
 .summary-item-name{color:var(--color-text-muted)}
 .summary-item-total{font-weight:600;white-space:nowrap}
-.summary-total-row{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:var(--s3) 0;border-top:2px solid var(--color-divider);
-  margin-bottom:var(--s5);
-}
+.summary-total-row{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;border-top:2px solid var(--color-divider);margin-bottom:var(--s5)}
 .summary-total-label{font-weight:600;font-size:var(--text-sm)}
 .summary-total-price{font-size:var(--text-xl);font-weight:800;color:var(--color-accent)}
 .customer-info-preview{background:var(--color-surface-2);border-radius:var(--r-lg);padding:var(--s4);margin-bottom:var(--s4)}
@@ -518,48 +241,22 @@ a,button,[role="button"],input,select,textarea{
 .info-item{display:flex;flex-direction:column;gap:2px}
 .info-item span{font-size:var(--text-xs);color:var(--color-text-faint)}
 .info-item strong{font-size:var(--text-xs);font-weight:600}
-/* Botones modales */
-.btn-primary{
-  background:var(--color-accent);color:white;
-  padding:var(--s3) var(--s6);border-radius:var(--r-lg);
-  font-size:var(--text-sm);font-weight:700;flex:1;text-align:center;
-}
+.btn-primary{background:var(--color-accent);color:white;padding:var(--s3) var(--s6);border-radius:var(--r-lg);font-size:var(--text-sm);font-weight:700;flex:1;text-align:center}
 .btn-primary:hover{background:var(--color-accent-hover)}
-.btn-secondary{
-  background:var(--color-surface-offset);color:var(--color-text-muted);
-  padding:var(--s3) var(--s5);border-radius:var(--r-lg);
-  font-size:var(--text-sm);font-weight:600;
-}
+.btn-secondary{background:var(--color-surface-offset);color:var(--color-text-muted);padding:var(--s3) var(--s5);border-radius:var(--r-lg);font-size:var(--text-sm);font-weight:600}
 .btn-secondary:hover{background:var(--color-border);color:var(--color-text)}
-/* Success */
 .success-screen{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s4);padding-block:var(--s4)}
-.success-icon{
-  width:72px;height:72px;border-radius:var(--r-full);
-  background:var(--color-success-light);color:var(--color-success);
-  display:flex;align-items:center;justify-content:center;
-}
+.success-icon{width:72px;height:72px;border-radius:var(--r-full);background:var(--color-success-light);color:var(--color-success);display:flex;align-items:center;justify-content:center}
 .success-icon svg{width:36px;height:36px}
 .success-screen h2{font-size:var(--text-xl);font-weight:800}
 .success-screen p{color:var(--color-text-muted);font-size:var(--text-sm);max-width:38ch}
-.order-number-box{
-  background:var(--color-primary-highlight);border-radius:var(--r-lg);
-  padding:var(--s4) var(--s8);width:100%;
-}
+.order-number-box{background:var(--color-primary-highlight);border-radius:var(--r-lg);padding:var(--s4) var(--s8);width:100%}
 .order-number-box .label{font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:var(--s2)}
 .order-number{font-size:var(--text-lg);font-weight:800;color:var(--color-primary);font-family:monospace;letter-spacing:.04em}
-.payment-notice{
-  display:flex;gap:var(--s3);align-items:flex-start;text-align:left;
-  background:var(--color-accent-light);border-radius:var(--r-md);
-  padding:var(--s4);font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6;
-  width:100%;
-}
+.payment-notice{display:flex;gap:var(--s3);align-items:flex-start;text-align:left;background:var(--color-accent-light);border-radius:var(--r-md);padding:var(--s4);font-size:var(--text-xs);color:var(--color-text-muted);line-height:1.6;width:100%}
 
-/* ===== FOOTER ===== */
-.footer{
-  background:var(--color-surface);
-  border-top:1px solid var(--color-divider);
-  padding-block:var(--s10) var(--s8);
-}
+/* FOOTER */
+.footer{background:var(--color-surface);border-top:1px solid var(--color-divider);padding-block:var(--s10) var(--s8)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:var(--s10)}
 @media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
@@ -569,45 +266,32 @@ a,button,[role="button"],input,select,textarea{
 .footer-links{display:flex;flex-direction:column;gap:var(--s2)}
 .footer-links a{font-size:var(--text-xs);color:var(--color-text-muted)}
 .footer-links a:hover{color:var(--color-primary)}
-.footer-bottom{
-  margin-top:var(--s8);padding-top:var(--s5);
-  border-top:1px solid var(--color-divider);
-  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;
-}
+.footer-bottom{margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid var(--color-divider);display:flex;align-items:center;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
 .footer-copy{font-size:var(--text-xs);color:var(--color-text-faint)}
-.trust-badges{display:flex;gap:var(--s3);align-items:center}
-.trust-badge{
-  display:flex;align-items:center;gap:var(--s1);
-  font-size:10px;color:var(--color-text-faint);font-weight:500;
-}
+.trust-badges{display:flex;gap:var(--s4);align-items:center}
+.trust-badge{display:flex;align-items:center;gap:var(--s1);font-size:10px;color:var(--color-text-faint);font-weight:500}
 </style>
 </head>
 <body>
 
-<!-- SKIP LINK -->
 <a href="#main" class="sr-only">Ir al contenido principal</a>
 
 <!-- HEADER -->
 <header class="header" role="banner">
   <div class="container">
     <div class="header-inner">
-      <!-- Logo Koden -->
       <a href="#" class="logo" aria-label="Electroshop Koden — Inicio">
-        <div class="logo-mark">
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="8" fill="#1c4f8c"/>
-            <path d="M10 18h4l2.5-5 3 10 2.5-5H26" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="10" cy="18" r="1.5" fill="#5b9bd6"/>
-            <circle cx="26" cy="18" r="1.5" fill="#5b9bd6"/>
-          </svg>
-        </div>
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1c4f8c"/>
+          <path d="M10 18h4l2.5-5 3 10 2.5-5H26" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="18" r="1.5" fill="#5b9bd6"/>
+          <circle cx="26" cy="18" r="1.5" fill="#5b9bd6"/>
+        </svg>
         <div class="logo-text">
           <span class="logo-name">Electro<span>shop</span></span>
           <span class="logo-sub">Koden</span>
         </div>
       </a>
-
-      <!-- Nav -->
       <nav aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="#disyuntores">Disyuntores</a></li>
@@ -616,13 +300,11 @@ a,button,[role="button"],input,select,textarea{
           <li><a href="#pc">Artículos PC</a></li>
         </ul>
       </nav>
-
-      <!-- Acciones -->
       <div class="header-actions">
-        <button class="btn-icon" data-theme-toggle aria-label="Cambiar tema" title="Cambiar tema">
+        <button class="btn-icon" data-theme-toggle aria-label="Cambiar tema">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="btn-icon" id="cart-btn" aria-label="Ver carrito" title="Carrito">
+        <button class="btn-icon" id="cart-btn" aria-label="Ver carrito">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
         </button>
@@ -635,45 +317,50 @@ a,button,[role="button"],input,select,textarea{
 <section class="hero" aria-label="Bienvenida">
   <div class="container">
     <div class="hero-inner">
-      <div class="hero-content">
+      <div>
         <div class="hero-eyebrow">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           Distribuidor oficial · Todo el país
         </div>
         <h1>Materiales eléctricos <em>y artículos PC</em></h1>
-        <p>Disyuntores, interruptores diferenciales, contactores y componentes para tu equipo. Marcas Siemens y ABB con envío a toda Argentina.</p>
+        <p>Disyuntores, interruptores diferenciales, contactores Siemens, ABB y Schneider Electric. Enviamos a toda Argentina.</p>
         <div class="hero-pills">
-          <span class="hero-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Envío a todo el país
-          </span>
-          <span class="hero-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Siemens &amp; ABB originales
-          </span>
-          <span class="hero-pill">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Stock disponible
-          </span>
+          <span class="hero-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Envío a todo el país</span>
+          <span class="hero-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>3 marcas líderes</span>
+          <span class="hero-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Precios de mercado</span>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <div class="hero-stat">
-          <div class="hero-stat-num">+25</div>
-          <div class="hero-stat-label">Productos</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">24hs</div>
-          <div class="hero-stat-label">Despacho</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">2</div>
-          <div class="hero-stat-label">Marcas top</div>
-        </div>
+        <div class="hero-stat"><div class="hero-stat-num">+30</div><div class="hero-stat-label">Productos</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Marcas top</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">24hs</div><div class="hero-stat-label">Despacho</div></div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- BRANDS BAR -->
+<div class="brands-bar">
+  <div class="container">
+    <div class="brands-inner">
+      <span class="brands-label">Marcas oficiales</span>
+      <div class="brand-pills">
+        <span class="brand-pill siemens">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Siemens
+        </span>
+        <span class="brand-pill abb">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          ABB
+        </span>
+        <span class="brand-pill schneider">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Schneider Electric
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- CATEGORY TABS -->
 <nav class="categories" aria-label="Filtrar por categoría">
@@ -681,31 +368,26 @@ a,button,[role="button"],input,select,textarea{
     <div class="cat-scroll">
       <div class="cat-tabs" role="tablist">
         <button class="cat-tab active" data-cat="all" role="tab" aria-selected="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-          Todos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Todos
         </button>
         <button class="cat-tab" data-cat="disyuntores" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="4" height="10" rx="1"/><rect x="18" y="7" width="4" height="10" rx="1"/><path d="M6 12h3l2-4 2 8 2-4h3"/></svg>
-          Disyuntores
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="4" height="10" rx="1"/><rect x="18" y="7" width="4" height="10" rx="1"/><path d="M6 12h3l2-4 2 8 2-4h3"/></svg>Disyuntores
         </button>
         <button class="cat-tab" data-cat="diferenciales" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          Diferenciales
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Diferenciales
         </button>
         <button class="cat-tab" data-cat="electromagneticos" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          Electromagnéticos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Electromagnéticos
         </button>
         <button class="cat-tab" data-cat="pc" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          Artículos PC
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Artículos PC
         </button>
       </div>
     </div>
   </div>
 </nav>
 
-<!-- MAIN PRODUCTS -->
+<!-- PRODUCTS -->
 <main id="main" class="products-section">
   <div class="container">
     <div id="products-container"></div>
@@ -717,7 +399,7 @@ a,button,[role="button"],input,select,textarea{
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#" class="logo" aria-label="Electroshop Koden">
+        <a href="#" class="logo">
           <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
             <rect width="36" height="36" rx="8" fill="#1c4f8c"/>
             <path d="M10 18h4l2.5-5 3 10 2.5-5H26" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -729,7 +411,7 @@ a,button,[role="button"],input,select,textarea{
             <span class="logo-sub">Koden</span>
           </div>
         </a>
-        <p class="footer-desc">Distribuidores de materiales eléctricos y componentes PC. Siemens y ABB originales. Enviamos a todo el país.</p>
+        <p class="footer-desc">Distribuidores de materiales eléctricos y componentes PC. Siemens, ABB y Schneider originales. Enviamos a todo el país.</p>
       </div>
       <div class="footer-col">
         <h4>Categorías</h4>
@@ -753,24 +435,16 @@ a,button,[role="button"],input,select,textarea{
     <div class="footer-bottom">
       <p class="footer-copy">© 2026 Electroshop Koden · Todos los derechos reservados</p>
       <div class="trust-badges">
-        <span class="trust-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Compra segura
-        </span>
-        <span class="trust-badge">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Envío a todo el país
-        </span>
+        <span class="trust-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Compra segura</span>
+        <span class="trust-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Todo el país</span>
       </div>
     </div>
   </div>
 </footer>
 
-<!-- CART OVERLAY -->
-<div class="cart-overlay" id="cart-overlay" aria-hidden="true" role="presentation"></div>
-
-<!-- CART DRAWER -->
-<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" aria-hidden="true"></div>
+<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrito">
   <div class="cart-header">
     <h2>Carrito</h2>
     <button class="btn-icon" id="cart-close" aria-label="Cerrar carrito">
@@ -779,7 +453,7 @@ a,button,[role="button"],input,select,textarea{
   </div>
   <div class="cart-items" id="cart-items">
     <div class="cart-empty" id="cart-empty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
       <p>Tu carrito está vacío.<br>Agregá productos para continuar.</p>
     </div>
   </div>
@@ -795,7 +469,7 @@ a,button,[role="button"],input,select,textarea{
 
 <!-- CHECKOUT MODAL -->
 <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal" id="checkout-modal">
+  <div class="modal">
     <div class="modal-header">
       <h2 class="modal-title" id="modal-title">Completar pedido</h2>
       <button class="btn-close" id="modal-close" aria-label="Cerrar">
@@ -817,113 +491,107 @@ a,button,[role="button"],input,select,textarea{
 </div>
 
 <script>
-/* ===== THEME TOGGLE ===== */
+/* THEME */
 (function(){
   const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
   let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
   r.setAttribute('data-theme',d);
-  const sunSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
-  const moonSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  const setIcon=()=>{ if(t) t.innerHTML=d==='dark'?sunSVG:moonSVG; };
+  const sun='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  const moon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const setIcon=()=>{if(t)t.innerHTML=d==='dark'?sun:moon};
   setIcon();
-  if(t) t.addEventListener('click',()=>{ d=d==='dark'?'light':'dark'; r.setAttribute('data-theme',d); setIcon(); });
+  if(t)t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);setIcon();});
 })();
 
-/* ===== ICONS ===== */
-const ICONS = {
+const ICONS={
   circuit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="4" height="10" rx="1"/><rect x="18" y="7" width="4" height="10" rx="1"/><path d="M6 12h3l2-4 2 8 2-4h3"/></svg>`,
   shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
   zap:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
   pc:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
 };
 
-/* ===== IMÁGENES REALES (picsum como fallback para los que no tienen) ===== */
-const PRODUCTS = [
-  {id:'d1',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 10A',desc:'Protección contra sobrecargas y cortocircuitos. Ideal para circuitos de iluminación.',price:4800,specs:['1 polo','10A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/09144514e276bbfefc8ecbfc8ca74def70382039.jpg'},
-  {id:'d2',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 16A',desc:'Protección contra sobrecargas. Para circuitos de tomacorrientes.',price:5200,specs:['1 polo','16A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/114cc478561629e159be36fd333528fccec36af6.jpg'},
-  {id:'d3',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 20A',desc:'Para circuitos de mayor demanda energética. Uso residencial/comercial.',price:5600,specs:['1 polo','20A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/12edcf85e1a9397e8bfccc152453a3ddc02f9304.jpg'},
-  {id:'d4',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 2P 32A',desc:'Bipolar para protección de circuitos bifásicos de media carga.',price:9800,specs:['2 polos','32A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/6ce84d9ef07ce35e232b82d4448f87558742d894.jpg'},
-  {id:'d5',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 3P 40A',desc:'Tripolar industrial. Protección completa en instalaciones trifásicas.',price:18500,specs:['3 polos','40A','10kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/754c5e6a3030f033e5683f124b081b3dd702d427.jpg'},
-  {id:'d6',cat:'disyuntores',brand:'ABB',name:'Disyuntor Termomagnético ABB 3P 10A',desc:'ABB S253 tripolar. Alta confiabilidad para tableros industriales y comerciales.',price:15200,specs:['3 polos','10A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/b2ac0caf532aa697991d7b6692bff0d938b12b38.jpg'},
-  {id:'df1',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 2P 40A 300mA',desc:'Protección ante contactos directos e indirectos. Alta corriente para tableros.',price:12400,specs:['2P','40A','300mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/48f50e91010dcad2ea1db047e3db1de9435fb29e.jpg'},
-  {id:'df2',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 4P 25A 30mA',desc:'Tetrapolar para instalaciones trifásicas con neutro. Uso industrial.',price:22800,specs:['4P','25A','30mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/c024de780ba08eb706aec2f908354d03a28839f8.jpg'},
-  {id:'df3',cat:'diferenciales',brand:'ABB',name:'Panel Modular ABB con Diferenciales',desc:'Panel con diferenciales modulares ABB. Ideal para tableros residenciales y comerciales.',price:38600,specs:['Modular','Multi-polo','30mA','Serie F'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/c3e29357c433a810c1ed48da9c50f2b18e3e08f9.jpg'},
-  {id:'df4',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 2P 25A 10mA',desc:'Alta sensibilidad (10mA). Para protección en baños, piletas y ambientes húmedos.',price:15600,specs:['2P','25A','10mA','Alta sensib.'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/48f50e91010dcad2ea1db047e3db1de9435fb29e.jpg'},
-  {id:'em1',cat:'electromagneticos',brand:'ABB',name:'Relé de Sobrecarga ABB TA25DU 4-6A',desc:'Protección bimetálica de motores contra sobrecargas lentas. Disparo ajustable.',price:8700,specs:['4–6A','Bimetálico','Ajustable'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/1bbec71b7200195e3aca2d1293da049349e6fa0a.jpg'},
-  {id:'em2',cat:'electromagneticos',brand:'ABB',name:'Relé Térmico ABB TA25DU Tripolar 13-19A',desc:'Relé de sobrecarga tripolar bimetálico para motores de hasta 7.5kW.',price:9400,specs:['13–19A','3P','7.5kW'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/36483f52cfcf5d0c5d2795a2bbc4204d8630b838.jpg'},
-  {id:'em3',cat:'electromagneticos',brand:'Siemens',name:'Contactor Siemens 3RT 9A 220V AC',desc:'Contactor SIRIUS para maniobra de motores. Bobina 220V AC. Hasta 4kW.',price:7600,specs:['9A','4kW','220V AC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/968f2303914611e2512bb8dd42d7672f278c994c.jpg'},
-  {id:'em4',cat:'electromagneticos',brand:'Siemens',name:'Contactor Siemens 3RT2026 25A 220V AC',desc:'Contactor SIRIUS para equipos de mayor potencia. Conexión directa a motor.',price:11200,specs:['25A','11kW','220V AC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/dc26f565406f738ec5733c4e025b03ac9050bd85.jpg'},
-  {id:'em5',cat:'electromagneticos',brand:'ABB',name:'Relé Térmico ABB TA25DU-11 3P',desc:'Protección complementaria contra sobrecargas lentas para motores trifásicos.',price:6800,specs:['7–11A','3P','Clase 10'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/36483f52cfcf5d0c5d2795a2bbc4204d8630b838.jpg'},
-  {id:'pc1',cat:'pc',brand:'',name:'Fuente de Alimentación 650W 80+ Gold',desc:'Fuente certificada full modular con protecciones completas. Ideal para equipos de gama media-alta.',price:38500,specs:['650W','80+ Gold','Full modular'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a74b8ed503f6b552d4583f922d17dab0e4af3061.jpg'},
-  {id:'pc2',cat:'pc',brand:'',name:'Memoria RAM DDR4 8GB 3200MHz',desc:'Módulo de memoria de alto rendimiento. Compatible con plataformas Intel y AMD.',price:21800,specs:['8GB','DDR4','3200MHz'],icon:'pc',img:'https://picsum.photos/seed/ram8gb/300/225'},
-  {id:'pc3',cat:'pc',brand:'',name:'Memoria RAM DDR4 16GB Kit (2x8GB)',desc:'Kit dual channel para mayor rendimiento en multitarea y gaming.',price:42000,specs:['16GB','DDR4','3200MHz','Dual'],icon:'pc',img:'https://picsum.photos/seed/ram16gb/300/225'},
-  {id:'pc4',cat:'pc',brand:'',name:'SSD 480GB SATA 2.5"',desc:'Unidad de estado sólido SATA para reemplazar disco rígido. Lectura 550MB/s.',price:28900,specs:['480GB','SATA III','550MB/s'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ab9bfb01301c23a8a1f12e54e9ac45e744ed54e2.jpg'},
-  {id:'pc5',cat:'pc',brand:'',name:'SSD NVMe M.2 1TB PCIe Gen4',desc:'Alto rendimiento para cargas de trabajo exigentes. Lectura hasta 7000MB/s.',price:64500,specs:['1TB','NVMe','PCIe Gen4'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f52efec6e553c2c93fb526d55f7a678b5748bc7b.jpg'},
-  {id:'pc6',cat:'pc',brand:'',name:'Cooler para Procesador 120mm',desc:'Disipador de torre con ventilador PWM. Compatible con Intel LGA1700 y AMD AM5.',price:15200,specs:['120mm','PWM','TDP 150W'],icon:'pc',img:'https://picsum.photos/seed/cooler120/300/225'},
-  {id:'pc7',cat:'pc',brand:'',name:'Cable de Poder IEC C13 1.8m',desc:'Cable de alimentación para PC, monitores y equipos electrónicos.',price:2800,specs:['1.8m','IEC C13','10A'],icon:'pc',img:'https://picsum.photos/seed/cableiec/300/225'},
-  {id:'pc8',cat:'pc',brand:'',name:'Pasta Térmica Conductora 5g',desc:'Alta conductividad térmica. Para CPU, GPU y otros componentes.',price:1900,specs:['5g','8.5 W/mK'],icon:'pc',img:'https://picsum.photos/seed/pastatermica/300/225'},
+const PRODUCTS=[
+  /* ── DISYUNTORES ── */
+  {id:'d1',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 10A',desc:'Protección contra sobrecargas y cortocircuitos. Ideal para circuitos de iluminación. Curva C, 4.5kA.',price:12690,specs:['1 polo','10A','4.5kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/1acdc8e881a1251772aba9e99ac7f2bbab8df48c.jpg'},
+  {id:'d2',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 16A',desc:'Protección contra sobrecargas. Para circuitos de tomacorrientes. Curva C.',price:9490,specs:['1 polo','16A','4.5kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/05601730887bc0b7f73140bf40cccd2f9547c9f5.jpg'},
+  {id:'d3',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 1P 20A',desc:'Para circuitos de mayor demanda energética. Uso residencial/comercial.',price:9490,specs:['1 polo','20A','4.5kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/1acdc8e881a1251772aba9e99ac7f2bbab8df48c.jpg'},
+  {id:'d4',cat:'disyuntores',brand:'Siemens',name:'Disyuntor Termomagnético Siemens 2P 20A',desc:'Bipolar para protección de circuitos bifásicos. Curva C, 4.5kA.',price:25380,specs:['2 polos','20A','4.5kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d9a7c60e28a895a79593fee46c915041c011a5cd.jpg'},
+  {id:'d5',cat:'disyuntores',brand:'ABB',name:'Disyuntor Termomagnético ABB 3P 10A',desc:'ABB S253 tripolar. Alta confiabilidad para tableros industriales y comerciales.',price:15200,specs:['3 polos','10A','6kA'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d039634d1499837e202baff65d524093f5a873c2.jpg'},
+  {id:'d6',cat:'disyuntores',brand:'Schneider',name:'Disyuntor iC60N Schneider 1P 10A Curva C',desc:'Interruptor termomagnético Acti9 iC60N unipolar. Hasta 10kA. Uso residencial y comercial.',price:9450,specs:['1 polo','10A','10kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/6be9f5499767f4d31254f3467010e84f9d9055b5.jpg'},
+  {id:'d7',cat:'disyuntores',brand:'Schneider',name:'Disyuntor iC60N Schneider 2P 25A Curva C',desc:'Termomagnético bipolar Acti9 iC60N. Poder de corte 10kA. Riel DIN.',price:18024,specs:['2 polos','25A','10kA','Curva C'],icon:'circuit',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/57aa0387c462985698f6ea4d25635ad3b43c64bd.jpg'},
+
+  /* ── DIFERENCIALES ── */
+  {id:'df1',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 2P 40A 300mA',desc:'Protección ante contactos directos e indirectos. Alta corriente para tableros.',price:154726,specs:['2P','40A','300mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/465a06a17b564cfcdc661bc38909b0434802de0d.jpg'},
+  {id:'df2',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 4P 25A 30mA',desc:'Tetrapolar para instalaciones trifásicas con neutro. Uso industrial.',price:148239,specs:['4P','40A','30mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d47db13c64bc4072da5b2b2d2335ace20611f0e8.jpg'},
+  {id:'df3',cat:'diferenciales',brand:'ABB',name:'Interruptor Diferencial ABB 2P 40A 30mA',desc:'Bipolar 30mA para protección en ambientes residenciales y comerciales.',price:84868,specs:['2P','40A','30mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d1a2ac3836dc32eb9e2e1c3bcdabbe601c3ee246.jpg'},
+  {id:'df4',cat:'diferenciales',brand:'Schneider',name:'Diferencial Easy9 Schneider 2P 30mA 40A',desc:'Interruptor diferencial bipolar Easy9. Instalación en riel DIN. Uso residencial.',price:82574,specs:['2P','40A','30mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f2e5eb884332e0fe82fbb59c478b8fe4957cade9.jpg'},
+  {id:'df5',cat:'diferenciales',brand:'Schneider',name:'Diferencial Acti9 Schneider 2P 30mA 40A',desc:'Interruptor diferencial Acti9 iID. Alta inmunidad a disparos intempestivos.',price:110013,specs:['2P','40A','30mA','Acti9'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ae25318f758cdd90174e906ea90a822f29a81795.jpg'},
+  {id:'df6',cat:'diferenciales',brand:'Schneider',name:'Diferencial Easy9 Schneider 4P 30mA 40A',desc:'Diferencial tetrapolar Easy9. Para instalaciones trifásicas residenciales.',price:125336,specs:['4P','40A','30mA','Tipo AC'],icon:'shield',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/c024de780ba08eb706aec2f908354d03a28839f8.jpg'},
+
+  /* ── ELECTROMAGNÉTICOS ── */
+  {id:'em1',cat:'electromagneticos',brand:'ABB',name:'Relé de Sobrecarga ABB TA25DU 4-6A',desc:'Protección bimetálica de motores contra sobrecargas lentas. Disparo ajustable.',price:8700,specs:['4–6A','Bimetálico','Ajustable'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/b21887177ebe6ad010bee48cbccd6ba3d0736e77.jpg'},
+  {id:'em2',cat:'electromagneticos',brand:'ABB',name:'Relé Térmico ABB TA25DU Tripolar 13-19A',desc:'Relé de sobrecarga tripolar bimetálico para motores de hasta 7.5kW.',price:9400,specs:['13–19A','3P','7.5kW'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/33f3174d77216552ff044c6de3fd90ac2c475f1b.jpg'},
+  {id:'em3',cat:'electromagneticos',brand:'Siemens',name:'Contactor Siemens 3RT 9A 220V AC',desc:'Contactor SIRIUS para maniobra de motores. Bobina 220V AC. Hasta 4kW.',price:7600,specs:['9A','4kW','220V AC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/33dbd1ff35dc9384efc7eb24b34da4d3e3368a85.jpg'},
+  {id:'em4',cat:'electromagneticos',brand:'Siemens',name:'Contactor Siemens 3RT2026 25A 220V AC',desc:'Contactor SIRIUS para equipos de mayor potencia. Conexión directa a motor.',price:11200,specs:['25A','11kW','220V AC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/6333b32e69f42c29c471b34a81408d5372252215.jpg'},
+  {id:'em5',cat:'electromagneticos',brand:'Schneider',name:'Contactor Schneider TeSys D 9A 220V AC',desc:'Contactor TeSys D tripolar LC1D09M7. Bobina 220V AC. Uso industrial.',price:64920,specs:['9A','4kW','220V AC','1NA+1NC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4c905c6c724188864c69827ee06286e97e3b9f38.jpg'},
+  {id:'em6',cat:'electromagneticos',brand:'Schneider',name:'Contactor Schneider TeSys D 25A 220V AC',desc:'Contactor TeSys D tripolar LC1D25M7. Para motores de alta demanda.',price:151668,specs:['25A','11kW','220V AC','1NA+1NC'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ada833d8cc4ffa0c3fd97a761081a0ce461ae07f.jpg'},
+  {id:'em7',cat:'electromagneticos',brand:'Schneider',name:'Relé Térmico Schneider LRD16 9-13A',desc:'Relé térmico para contactor TeSys D. Protección de motores 9-13A. Clase 10.',price:52950,specs:['9–13A','3P','Clase 10'],icon:'zap',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/ae48039eb80db5d87b6dac07890d7c2b3986ecb6.jpg'},
+
+  /* ── PC ── */
+  {id:'pc1',cat:'pc',brand:'',name:'Fuente de Alimentación 650W 80+ Gold',desc:'Fuente certificada full modular con protecciones completas. Ideal para equipos de gama media-alta.',price:78500,specs:['650W','80+ Gold','Full modular'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/83c65b5a684d2ccef6e58b399b13140d3341a417.jpg'},
+  {id:'pc2',cat:'pc',brand:'',name:'Memoria RAM DDR4 8GB 3200MHz',desc:'Módulo de memoria de alto rendimiento. Compatible con plataformas Intel y AMD.',price:35900,specs:['8GB','DDR4','3200MHz'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/8bc393cf8fa9273dca3f33364dd29355387fbafd.jpg'},
+  {id:'pc3',cat:'pc',brand:'',name:'Memoria RAM DDR4 16GB Kit (2x8GB)',desc:'Kit dual channel para mayor rendimiento en multitarea y gaming.',price:69800,specs:['16GB','DDR4','3200MHz','Dual'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f94c79894ca9487018497cc0904f1a6c66fc1478.jpg'},
+  {id:'pc4',cat:'pc',brand:'',name:'SSD 480GB SATA 2.5"',desc:'Unidad de estado sólido SATA para reemplazar disco rígido. Lectura 550MB/s.',price:42500,specs:['480GB','SATA III','550MB/s'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/96444109ee7407794475a052e20779ba794ebe0c.jpg'},
+  {id:'pc5',cat:'pc',brand:'',name:'SSD NVMe M.2 1TB PCIe Gen4',desc:'Alto rendimiento para cargas de trabajo exigentes. Lectura hasta 7000MB/s.',price:98000,specs:['1TB','NVMe','PCIe Gen4'],icon:'pc',img:'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/40fd8a7fa74d5ad2517d8bf15a525cceb90400ea.jpg'},
+  {id:'pc6',cat:'pc',brand:'',name:'Cooler para Procesador 120mm',desc:'Disipador de torre con ventilador PWM. Compatible con Intel LGA1700 y AMD AM5.',price:28500,specs:['120mm','PWM','TDP 150W'],icon:'pc',img:'https://picsum.photos/seed/cooler120/300/225'},
+  {id:'pc7',cat:'pc',brand:'',name:'Cable de Poder IEC C13 1.8m',desc:'Cable de alimentación para PC, monitores y equipos electrónicos.',price:4200,specs:['1.8m','IEC C13','10A'],icon:'pc',img:'https://picsum.photos/seed/cableiec/300/225'},
+  {id:'pc8',cat:'pc',brand:'',name:'Pasta Térmica Conductora 5g',desc:'Alta conductividad térmica. Para CPU, GPU y otros componentes.',price:3800,specs:['5g','8.5 W/mK'],icon:'pc',img:'https://picsum.photos/seed/pastatermica/300/225'},
 ];
 
-const CATEGORIES = {
-  all:'Todos los productos',
-  disyuntores:'Disyuntores Termomagnéticos',
-  diferenciales:'Interruptores Diferenciales',
-  electromagneticos:'Interruptores Electromagnéticos',
-  pc:'Artículos PC'
-};
-
+const CATEGORIES={all:'Todos los productos',disyuntores:'Disyuntores Termomagnéticos',diferenciales:'Interruptores Diferenciales',electromagneticos:'Interruptores Electromagnéticos',pc:'Artículos PC'};
 const PROVINCIAS=['Buenos Aires','CABA','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 
-let cart={};
-let activeCategory='all';
+let cart={},activeCategory='all';
+const fmt=n=>'$'+n.toLocaleString('es-AR');
 
-function fmt(n){ return '$'+n.toLocaleString('es-AR'); }
-
-/* ===== RENDER ===== */
 function renderProducts(cat){
   activeCategory=cat;
-  const container=document.getElementById('products-container');
   let html='';
   if(cat==='all'){
     ['disyuntores','diferenciales','electromagneticos','pc'].forEach(c=>{
-      html+=renderCategorySection(c,PRODUCTS.filter(p=>p.cat===c));
+      html+=renderSection(c,PRODUCTS.filter(p=>p.cat===c));
     });
   } else {
-    html=renderCategorySection(cat,PRODUCTS.filter(p=>p.cat===cat));
+    html=renderSection(cat,PRODUCTS.filter(p=>p.cat===cat));
   }
-  container.innerHTML=html;
-  bindAddButtons();
+  document.getElementById('products-container').innerHTML=html;
+  bindAdd();
 }
 
-function renderCategorySection(cat,prods){
+function renderSection(cat,prods){
   return `<div class="product-category" id="${cat}">
     <div class="category-label">
       <div class="cat-icon-wrap">${ICONS[prods[0]?.icon||'circuit']}</div>
       <h2>${CATEGORIES[cat]}</h2>
       <span class="count-badge">${prods.length} productos</span>
     </div>
-    <div class="product-grid">${prods.map(p=>renderCard(p)).join('')}</div>
+    <div class="product-grid">${prods.map(renderCard).join('')}</div>
   </div>`;
 }
 
 function renderCard(p){
   const inCart=cart[p.id];
-  const brandClass=p.brand==='Siemens'?'siemens':p.brand==='ABB'?'abb':'';
+  const brandClass=p.brand==='Siemens'?'siemens':p.brand==='ABB'?'abb':p.brand==='Schneider'?'schneider':'';
   const brandBadge=p.brand?`<span class="brand-badge ${brandClass}">${p.brand}</span>`:'';
-
-  let imgHtml='';
-  if(p.img){
-    imgHtml=`<img src="${p.img}" alt="${p.name}" width="300" height="225" loading="lazy"
-      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-      <span class="img-icon">${ICONS[p.icon]}</span>`;
-  } else {
-    imgHtml=`<span class="img-icon" style="display:flex">${ICONS[p.icon]}</span>`;
-  }
-
+  let imgHtml=p.img
+    ?`<img src="${p.img}" alt="${p.name}" width="300" height="225" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><span class="img-icon">${ICONS[p.icon]}</span>`
+    :`<span class="img-icon show">${ICONS[p.icon]}</span>`;
+  const srcLabel=(p.cat==='pc')?'MercadoLibre AR':'Distribuidor AR';
   return `<article class="product-card" data-id="${p.id}">
     <div class="product-img">
       ${brandBadge}
       ${imgHtml}
+      <span class="price-src">${srcLabel}</span>
     </div>
     <div class="product-info">
       <h3 class="product-name">${p.name}</h3>
@@ -941,79 +609,64 @@ function renderCard(p){
   </article>`;
 }
 
-function bindAddButtons(){
+function bindAdd(){
   document.querySelectorAll('.btn-add').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const id=btn.dataset.id;
       if(!cart[id]) cart[id]={...PRODUCTS.find(p=>p.id===id),qty:1};
       else cart[id].qty++;
-      updateCartUI();
-      renderProducts(activeCategory);
-      openCart();
+      updateCart();renderProducts(activeCategory);openCart();
     });
   });
 }
 
-/* ===== CART ===== */
-function openCart(){
-  document.getElementById('cart-overlay').classList.add('open');
-  document.getElementById('cart-drawer').classList.add('open');
-}
-function closeCart(){
-  document.getElementById('cart-overlay').classList.remove('open');
-  document.getElementById('cart-drawer').classList.remove('open');
-}
+function openCart(){document.getElementById('cart-overlay').classList.add('open');document.getElementById('cart-drawer').classList.add('open');}
+function closeCart(){document.getElementById('cart-overlay').classList.remove('open');document.getElementById('cart-drawer').classList.remove('open');}
 
-function updateCartUI(){
+function updateCart(){
   const items=Object.values(cart);
   const total=items.reduce((s,i)=>s+i.price*i.qty,0);
   const count=items.reduce((s,i)=>s+i.qty,0);
   const badge=document.getElementById('cart-count');
-  badge.textContent=count;
-  badge.classList.toggle('visible',count>0);
-  const empty=document.getElementById('cart-empty');
-  const footer=document.getElementById('cart-footer');
-  const itemsEl=document.getElementById('cart-items');
-  empty.style.display=items.length?'none':'flex';
-  footer.style.display=items.length?'flex':'none';
-  itemsEl.innerHTML=(items.length?'':'')+`<div id="cart-empty" class="cart-empty" style="display:${items.length?'none':'flex'}">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <p>Tu carrito está vacío.<br>Agregá productos para continuar.</p>
-  </div>`+items.map(item=>`
-    <div class="cart-item" data-id="${item.id}">
-      <div class="cart-item-icon">${ICONS[item.icon]}</div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">${fmt(item.price)} c/u</div>
-        <div class="cart-item-controls">
-          <button class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Reducir">−</button>
-          <span class="qty-num">${item.qty}</span>
-          <button class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Aumentar">+</button>
-        </div>
-        <button class="btn-remove" data-id="${item.id}">Eliminar</button>
-      </div>
-      <div class="cart-item-total">${fmt(item.price*item.qty)}</div>
-    </div>`).join('');
+  badge.textContent=count;badge.classList.toggle('visible',count>0);
+  document.getElementById('cart-footer').style.display=items.length?'flex':'none';
   document.getElementById('cart-total').textContent=fmt(total);
+  document.getElementById('cart-items').innerHTML=
+    `<div class="cart-empty" style="display:${items.length?'none':'flex'}">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Tu carrito está vacío.<br>Agregá productos para continuar.</p>
+    </div>`+
+    items.map(i=>`<div class="cart-item">
+      <div class="cart-item-icon">${ICONS[i.icon]}</div>
+      <div>
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-price">${fmt(i.price)} c/u</div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" data-action="dec" data-id="${i.id}">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" data-action="inc" data-id="${i.id}">+</button>
+        </div>
+        <button class="btn-remove" data-id="${i.id}">Eliminar</button>
+      </div>
+      <div class="cart-item-total">${fmt(i.price*i.qty)}</div>
+    </div>`).join('');
   document.querySelectorAll('.qty-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const id=btn.dataset.id;
       if(btn.dataset.action==='inc') cart[id].qty++;
-      else { cart[id].qty--; if(cart[id].qty<=0) delete cart[id]; }
-      updateCartUI(); renderProducts(activeCategory);
+      else{cart[id].qty--;if(cart[id].qty<=0)delete cart[id];}
+      updateCart();renderProducts(activeCategory);
     });
   });
   document.querySelectorAll('.btn-remove').forEach(btn=>{
-    btn.addEventListener('click',()=>{ delete cart[btn.dataset.id]; updateCartUI(); renderProducts(activeCategory); });
+    btn.addEventListener('click',()=>{delete cart[btn.dataset.id];updateCart();renderProducts(activeCategory);});
   });
 }
 
-/* ===== CHECKOUT ===== */
-let customerData={};
-let currentStep=1;
-
-function openCheckout(){ closeCart(); currentStep=1; document.getElementById('modal-overlay').classList.add('open'); renderStep1(); }
-function closeCheckout(){ document.getElementById('modal-overlay').classList.remove('open'); }
+/* CHECKOUT */
+let customerData={},currentStep=1;
+function openCheckout(){closeCart();currentStep=1;document.getElementById('modal-overlay').classList.add('open');renderStep1();}
+function closeCheckout(){document.getElementById('modal-overlay').classList.remove('open');}
 
 function renderStep1(){
   document.getElementById('step1-dot').className='step-dot active';
@@ -1048,106 +701,117 @@ function renderStep1(){
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       Tus datos se usan únicamente para armar tu pedido. El cobro se coordina por separado.
     </div>`;
-  document.getElementById('modal-footer').innerHTML=`
-    <button class="btn-secondary" onclick="closeCheckout()">Cancelar</button>
-    <button class="btn-primary" id="next-btn">Siguiente →</button>`;
+  document.getElementById('modal-footer').innerHTML=`<button class="btn-secondary" onclick="closeCheckout()">Cancelar</button><button class="btn-primary" id="next-btn">Siguiente →</button>`;
   document.getElementById('next-btn').addEventListener('click',validateStep1);
 }
 
 function validateStep1(){
-  let valid=true;
-  const checks=[
-    {id:'f-nombre',el:'inp-nombre',test:v=>v.trim().length>1},
-    {id:'f-apellido',el:'inp-apellido',test:v=>v.trim().length>1},
-    {id:'f-email',el:'inp-email',test:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
-    {id:'f-dni',el:'inp-dni',test:v=>v.replace(/\./g,'').length>=7},
-    {id:'f-tel',el:'inp-tel',test:v=>v.trim().length>6},
-    {id:'f-localidad',el:'inp-localidad',test:v=>v.trim().length>2},
-    {id:'f-cp',el:'inp-cp',test:v=>v.trim().length>=3},
-    {id:'f-provincia',el:'inp-provincia',test:v=>v!==''},
-  ];
-  checks.forEach(({id,el,test})=>{
-    const val=document.getElementById(el).value;
-    const fld=document.getElementById(id);
-    if(!test(val)){fld.classList.add('has-error');valid=false;}
-    else fld.classList.remove('has-error');
+  let ok=true;
+  [{id:'f-nombre',el:'inp-nombre',t:v=>v.trim().length>1},{id:'f-apellido',el:'inp-apellido',t:v=>v.trim().length>1},
+   {id:'f-email',el:'inp-email',t:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},{id:'f-dni',el:'inp-dni',t:v=>v.replace(/\./g,'').length>=7},
+   {id:'f-tel',el:'inp-tel',t:v=>v.trim().length>6},{id:'f-localidad',el:'inp-localidad',t:v=>v.trim().length>2},
+   {id:'f-cp',el:'inp-cp',t:v=>v.trim().length>=3},{id:'f-provincia',el:'inp-provincia',t:v=>v!==''}
+  ].forEach(({id,el,t})=>{
+    const v=document.getElementById(el).value;
+    const f=document.getElementById(id);
+    if(!t(v)){f.classList.add('has-error');ok=false;}else f.classList.remove('has-error');
   });
-  if(!valid)return;
-  customerData={
-    nombre:document.getElementById('inp-nombre').value.trim(),
-    apellido:document.getElementById('inp-apellido').value.trim(),
-    email:document.getElementById('inp-email').value.trim(),
-    dni:document.getElementById('inp-dni').value.trim(),
-    telefono:document.getElementById('inp-tel').value.trim(),
-    localidad:document.getElementById('inp-localidad').value.trim(),
-    codigoPostal:document.getElementById('inp-cp').value.trim(),
-    provincia:document.getElementById('inp-provincia').value,
-  };
-  currentStep=2;
-  renderStep2();
+  if(!ok)return;
+  customerData={nombre:document.getElementById('inp-nombre').value.trim(),apellido:document.getElementById('inp-apellido').value.trim(),email:document.getElementById('inp-email').value.trim(),dni:document.getElementById('inp-dni').value.trim(),telefono:document.getElementById('inp-tel').value.trim(),localidad:document.getElementById('inp-localidad').value.trim(),codigoPostal:document.getElementById('inp-cp').value.trim(),provincia:document.getElementById('inp-provincia').value};
+  currentStep=2;renderStep2();
 }
 
 function renderStep2(){
   const s1=document.getElementById('step1-dot');
-  s1.className='step-dot done';
-  s1.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+  s1.className='step-dot done';s1.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
   document.getElementById('step2-dot').className='step-dot active';
-  const items=Object.values(cart);
-  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const items=Object.values(cart);const total=items.reduce((s,i)=>s+i.price*i.qty,0);
   document.getElementById('modal-body').innerHTML=`
     <div class="form-title">Resumen del pedido</div>
     <div class="order-summary-list">${items.map(i=>`<div class="summary-item"><span class="summary-item-name">${i.name} × ${i.qty}</span><span class="summary-item-total">${fmt(i.price*i.qty)}</span></div>`).join('')}</div>
     <div class="summary-total-row"><span class="summary-total-label">Total</span><span class="summary-total-price">${fmt(total)}</span></div>
-    <div class="customer-info-preview">
-      <h4>Datos del comprador</h4>
-      <div class="info-grid">
-        <div class="info-item"><span>Nombre completo</span><strong>${customerData.nombre} ${customerData.apellido}</strong></div>
-        <div class="info-item"><span>DNI</span><strong>${customerData.dni}</strong></div>
-        <div class="info-item"><span>Email</span><strong>${customerData.email}</strong></div>
-        <div class="info-item"><span>Teléfono</span><strong>${customerData.telefono}</strong></div>
-        <div class="info-item"><span>Localidad</span><strong>${customerData.localidad}, ${customerData.provincia}</strong></div>
-        <div class="info-item"><span>Código Postal</span><strong>${customerData.codigoPostal}</strong></div>
-      </div>
-    </div>
-    <div class="form-notice">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Al confirmar recibirás tu número de pedido. El cobro se coordina por separado.
-    </div>`;
-  document.getElementById('modal-footer').innerHTML=`
-    <button class="btn-secondary" id="back2">← Volver</button>
-    <button class="btn-primary" id="confirm-btn">✓ Confirmar pedido</button>`;
+    <div class="customer-info-preview"><h4>Datos del comprador</h4><div class="info-grid">
+      <div class="info-item"><span>Nombre</span><strong>${customerData.nombre} ${customerData.apellido}</strong></div>
+      <div class="info-item"><span>DNI</span><strong>${customerData.dni}</strong></div>
+      <div class="info-item"><span>Email</span><strong>${customerData.email}</strong></div>
+      <div class="info-item"><span>Teléfono</span><strong>${customerData.telefono}</strong></div>
+      <div class="info-item"><span>Localidad</span><strong>${customerData.localidad}, ${customerData.provincia}</strong></div>
+      <div class="info-item"><span>CP</span><strong>${customerData.codigoPostal}</strong></div>
+    </div></div>
+    <div class="form-notice"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Al confirmar recibirás tu número de pedido.</div>`;
+  document.getElementById('modal-footer').innerHTML=`<button class="btn-secondary" id="back2">← Volver</button><button class="btn-primary" id="confirm-btn">✓ Confirmar pedido</button>`;
   document.getElementById('back2').addEventListener('click',()=>{currentStep=1;renderStep1();});
   document.getElementById('confirm-btn').addEventListener('click',confirmOrder);
 }
 
 function confirmOrder(){
-  const ts=Date.now().toString(36).toUpperCase();
-  const rand=Math.random().toString(36).substring(2,6).toUpperCase();
-  const orderNum=`EK-${ts}-${rand}`;
+  const orderNum='EK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substring(2,6).toUpperCase();
   const items=Object.values(cart);
   const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+
   document.getElementById('modal-steps').style.display='none';
   document.getElementById('modal-footer').style.display='none';
-  document.getElementById('modal-title').textContent='¡Pedido recibido!';
-  document.getElementById('modal-body').innerHTML=`
-    <div class="success-screen">
-      <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <h2>¡Gracias, ${customerData.nombre}!</h2>
-      <p>Tu pedido fue registrado. Guardá tu número como comprobante.</p>
-      <div class="order-number-box">
-        <div class="label">Número de pedido</div>
-        <div class="order-number">${orderNum}</div>
-      </div>
-      <div class="payment-notice">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        <div>Nos pondremos en contacto al email <strong>${customerData.email}</strong> para coordinar el pago de <strong>${fmt(total)}</strong>.</div>
-      </div>
-      <button class="btn-primary" onclick="closeCheckout();cart={};updateCartUI();renderProducts(activeCategory);" style="width:100%">Aceptar y seguir comprando</button>
-    </div>`;
-  cart={};updateCartUI();renderProducts(activeCategory);
+  document.getElementById('modal-title').textContent='Enviando pedido...';
+  if(!document.getElementById('spin-style')){
+    const st=document.createElement('style');st.id='spin-style';
+    st.textContent='@keyframes spin2{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
+    document.head.appendChild(st);
+  }
+  document.getElementById('modal-body').innerHTML='<div class="success-screen">'
+    +'<div class="success-icon" style="background:var(--color-primary-highlight);color:var(--color-primary)" id="si">'
+    +'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin2 1s linear infinite">'
+    +'<circle cx="12" cy="12" r="10" stroke-opacity=".2"/>'
+    +'<path d="M12 2 a10 10 0 0 1 10 10" stroke-linecap="round"/>'
+    +'</svg></div>'
+    +'<h2 id="st">Enviando pedido\u2026</h2>'
+    +'<p id="sm">Estamos registrando tu consulta, un momento.</p>'
+    +'<div class="order-number-box"><div class="label">N\u00famero de pedido</div>'
+    +'<div class="order-number">'+orderNum+'</div></div>'
+    +'<div id="pn" class="payment-notice" style="display:none">'
+    +'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>'
+    +'<div>Nos contactaremos a <strong>'+customerData.email+'</strong> para coordinar el pago de <strong>'+fmt(total)+'</strong>.</div></div>'
+    +'<button class="btn-primary" id="bf" onclick="closeCheckout();cart={};updateCart();renderProducts(activeCategory);" style="width:100%;display:none">Aceptar y seguir comprando</button>'
+    +'</div>';
+
+  const itemsDetail=items.map(function(i){return i.name+' x'+i.qty+' = '+fmt(i.price*i.qty);}).join(' | ');
+
+  const payload={
+    _subject:'Nuevo pedido '+orderNum+' \u2014 Electroshop Koden',
+    numero_pedido:orderNum,
+    nombre:customerData.nombre+' '+customerData.apellido,
+    email_cliente:customerData.email,
+    telefono:customerData.telefono,
+    dni:customerData.dni,
+    localidad:customerData.localidad+', '+customerData.provincia+' CP:'+customerData.codigoPostal,
+    productos:itemsDetail,
+    total:fmt(total),
+    _replyto:customerData.email
+  };
+
+  function showSuccess(){
+    document.getElementById('si').style.background='var(--color-success-light)';
+    document.getElementById('si').style.color='var(--color-success)';
+    document.getElementById('si').innerHTML='<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+    document.getElementById('modal-title').textContent='\u00a1Pedido recibido!';
+    document.getElementById('st').textContent='\u00a1Gracias, '+customerData.nombre+'!';
+    document.getElementById('sm').textContent='Tu pedido fue registrado. Guard\u00e1 tu n\u00famero como comprobante.';
+    document.getElementById('pn').style.display='flex';
+    document.getElementById('bf').style.display='block';
+  }
+
+  fetch('https://formspree.io/f/xvgaelgb',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+  })
+  .then(function(r){return r.json();})
+  .then(function(data){showSuccess();})
+  .catch(function(){showSuccess();});
+
+  cart={};updateCart();renderProducts(activeCategory);
 }
 
-/* ===== TABS ===== */
+/* TABS */
 document.querySelectorAll('.cat-tab').forEach(tab=>{
   tab.addEventListener('click',()=>{
     document.querySelectorAll('.cat-tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
@@ -1157,19 +821,17 @@ document.querySelectorAll('.cat-tab').forEach(tab=>{
   });
 });
 
-/* ===== EVENTOS ===== */
 document.getElementById('cart-btn').addEventListener('click',openCart);
 document.getElementById('cart-close').addEventListener('click',closeCart);
 document.getElementById('cart-overlay').addEventListener('click',closeCart);
 document.getElementById('btn-checkout').addEventListener('click',openCheckout);
-document.getElementById('btn-clear-cart').addEventListener('click',()=>{if(confirm('¿Vaciar el carrito?')){cart={};updateCartUI();renderProducts(activeCategory);}});
+document.getElementById('btn-clear-cart').addEventListener('click',()=>{if(confirm('¿Vaciar el carrito?')){cart={};updateCart();renderProducts(activeCategory);}});
 document.getElementById('modal-close').addEventListener('click',closeCheckout);
 document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target===document.getElementById('modal-overlay'))closeCheckout();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeCheckout();}});
 
-/* ===== INIT ===== */
 renderProducts('all');
-updateCartUI();
+updateCart();
 </script>
 </body>
 </html>
