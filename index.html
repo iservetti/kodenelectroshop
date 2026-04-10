@@ -748,65 +748,71 @@ function confirmOrder(){
   const orderNum='EK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substring(2,6).toUpperCase();
   const items=Object.values(cart);
   const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const itemsDetail=items.map(function(i){return i.name+' x'+i.qty+' = '+fmt(i.price*i.qty);}).join('\n');
 
+  // Mostrar pantalla de éxito
   document.getElementById('modal-steps').style.display='none';
   document.getElementById('modal-footer').style.display='none';
-  document.getElementById('modal-title').textContent='Enviando pedido...';
+  document.getElementById('modal-title').textContent='\u00a1Pedido recibido!';
   if(!document.getElementById('spin-style')){
     const st=document.createElement('style');st.id='spin-style';
     st.textContent='@keyframes spin2{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}';
     document.head.appendChild(st);
   }
-  document.getElementById('modal-body').innerHTML='<div class="success-screen">'
-    +'<div class="success-icon" style="background:var(--color-primary-highlight);color:var(--color-primary)" id="si">'
-    +'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin2 1s linear infinite">'
-    +'<circle cx="12" cy="12" r="10" stroke-opacity=".2"/>'
-    +'<path d="M12 2 a10 10 0 0 1 10 10" stroke-linecap="round"/>'
-    +'</svg></div>'
-    +'<h2 id="st">Enviando pedido\u2026</h2>'
-    +'<p id="sm">Estamos registrando tu consulta, un momento.</p>'
-    +'<div class="order-number-box"><div class="label">N\u00famero de pedido</div>'
-    +'<div class="order-number">'+orderNum+'</div></div>'
-    +'<div id="pn" class="payment-notice" style="display:none">'
+  document.getElementById('modal-body').innerHTML=
+    '<div class="success-screen">'
+    +'<div class="success-icon" style="background:var(--color-success-light);color:var(--color-success)">'
+    +'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+    +'</div>'
+    +'<h2>\u00a1Gracias, '+customerData.nombre+'!</h2>'
+    +'<p>Tu pedido fue registrado. Guard\u00e1 tu n\u00famero como comprobante.</p>'
+    +'<div class="order-number-box"><div class="label">N\u00famero de pedido</div><div class="order-number">'+orderNum+'</div></div>'
+    +'<div class="payment-notice">'
     +'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>'
-    +'<div>Nos contactaremos a <strong>'+customerData.email+'</strong> para coordinar el pago de <strong>'+fmt(total)+'</strong>.</div></div>'
-    +'<button class="btn-primary" id="bf" onclick="closeCheckout();cart={};updateCart();renderProducts(activeCategory);" style="width:100%;display:none">Aceptar y seguir comprando</button>'
+    +'<div>Nos contactaremos a <strong>'+customerData.email+'</strong> para coordinar el pago de <strong>'+fmt(total)+'</strong>.</div>'
+    +'</div>'
+    +'<button class="btn-primary" onclick="closeCheckout();cart={};updateCart();renderProducts(activeCategory);" style="width:100%">Aceptar y seguir comprando</button>'
     +'</div>';
 
-  const itemsDetail=items.map(function(i){return i.name+' x'+i.qty+' = '+fmt(i.price*i.qty);}).join(' | ');
+  // Enviar via iframe oculto — Formspree gratuito sin AJAX
+  const iframe=document.createElement('iframe');
+  iframe.name='formspree-iframe-'+Date.now();
+  iframe.style.display='none';
+  document.body.appendChild(iframe);
 
-  const payload={
-    _subject:'Nuevo pedido '+orderNum+' \u2014 Electroshop Koden',
-    numero_pedido:orderNum,
-    nombre:customerData.nombre+' '+customerData.apellido,
-    email_cliente:customerData.email,
-    telefono:customerData.telefono,
-    dni:customerData.dni,
-    localidad:customerData.localidad+', '+customerData.provincia+' CP:'+customerData.codigoPostal,
-    productos:itemsDetail,
-    total:fmt(total),
-    _replyto:customerData.email
+  const form=document.createElement('form');
+  form.method='POST';
+  form.action='https://formspree.io/f/kodenelectroshop@gmail.com';
+  form.target=iframe.name;
+  form.style.display='none';
+
+  const fields={
+    '_subject':'Nuevo pedido '+orderNum+' \u2014 Electroshop Koden',
+    '_replyto': customerData.email,
+    'Numero_Pedido': orderNum,
+    'Nombre': customerData.nombre+' '+customerData.apellido,
+    'Email': customerData.email,
+    'Telefono': customerData.telefono,
+    'DNI': customerData.dni,
+    'Localidad': customerData.localidad+', '+customerData.provincia+' CP:'+customerData.codigoPostal,
+    'Productos': itemsDetail,
+    'Total': fmt(total)
   };
 
-  function showSuccess(){
-    document.getElementById('si').style.background='var(--color-success-light)';
-    document.getElementById('si').style.color='var(--color-success)';
-    document.getElementById('si').innerHTML='<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
-    document.getElementById('modal-title').textContent='\u00a1Pedido recibido!';
-    document.getElementById('st').textContent='\u00a1Gracias, '+customerData.nombre+'!';
-    document.getElementById('sm').textContent='Tu pedido fue registrado. Guard\u00e1 tu n\u00famero como comprobante.';
-    document.getElementById('pn').style.display='flex';
-    document.getElementById('bf').style.display='block';
-  }
+  Object.keys(fields).forEach(function(k){
+    const inp=document.createElement('input');
+    inp.type='hidden';inp.name=k;inp.value=fields[k];
+    form.appendChild(inp);
+  });
 
-  fetch('https://formspree.io/f/xvgaelgb',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(payload)
-  })
-  .then(function(r){return r.json();})
-  .then(function(data){showSuccess();})
-  .catch(function(){showSuccess();});
+  document.body.appendChild(form);
+  form.submit();
+
+  // Limpiar después de 3s
+  setTimeout(function(){
+    if(form.parentNode) form.parentNode.removeChild(form);
+    if(iframe.parentNode) iframe.parentNode.removeChild(iframe);
+  },3000);
 
   cart={};updateCart();renderProducts(activeCategory);
 }
